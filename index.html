@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SCRAMBLE FOR AFRICA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Hind Siliguri',sans-serif;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* ===== CINEMATIC BACKGROUND ===== */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle,#ff980033,transparent 60%);
+animation:pulse 5s infinite;
+}
+
+@keyframes pulse{
+0%,100%{
+transform:scale(1);
+opacity:.5;
+}
+50%{
+transform:scale(1.2);
+opacity:1;
+}
+}
+
+.hero-content{
+position:relative;
+z-index:5;
+max-width:1100px;
+padding:20px;
+animation:fadeIn 2s ease;
+}
+
+.hero h1{
+font-size:100px;
+font-family:'Cinzel',serif;
+letter-spacing:6px;
+color:#ffcc80;
+text-shadow:
+0 0 10px #ff9800,
+0 0 30px #ff5722,
+0 0 60px #000;
+margin-bottom:25px;
+}
+
+.hero h2{
+font-size:38px;
+margin-bottom:30px;
+color:#f5f5f5;
+}
+
+.hero p{
+font-size:24px;
+line-height:1.9;
+color:#ddd;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* ===== MOVIE BUTTON ===== */
+
+.btn{
+display:inline-block;
+margin-top:40px;
+padding:18px 45px;
+border-radius:60px;
+background:linear-gradient(45deg,#ff9800,#ff5722);
+text-decoration:none;
+color:white;
+font-size:20px;
+font-weight:700;
+box-shadow:0 0 25px #ff9800;
+transition:.5s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 50px #ff5722;
+}
+
+/* ===== NAV ===== */
+
+nav{
+position:sticky;
+top:0;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(15px);
+padding:18px;
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:18px;
+transition:.4s;
+}
+
+nav a:hover{
+color:#ff9800;
+}
+
+/* ===== SECTION ===== */
+
+section{
+padding:100px 8%;
+position:relative;
+}
+
+.section-title{
+font-size:60px;
+font-family:'Cinzel',serif;
+text-align:center;
+margin-bottom:70px;
+color:#ffcc80;
+text-shadow:0 0 15px #ff9800;
+}
+
+/* ===== MOVIE CARD ===== */
+
+.movie-card{
+background:
+linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:45px;
+border-radius:35px;
+margin-bottom:50px;
+position:relative;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.5);
+transition:.6s;
+}
+
+.movie-card:hover{
+transform:translateY(-15px) scale(1.02);
+}
+
+.movie-card::before{
+content:"";
+position:absolute;
+top:-100%;
+left:-100%;
+width:250%;
+height:250%;
+background:linear-gradient(45deg,transparent,#ffffff10,transparent);
+transform:rotate(25deg);
+transition:1s;
+}
+
+.movie-card:hover::before{
+top:100%;
+left:100%;
+}
+
+.movie-card h3{
+font-size:42px;
+margin-bottom:25px;
+color:#ffd54f;
+}
+
+.movie-card p{
+font-size:22px;
+line-height:2;
+color:#f1f1f1;
+}
+
+.movie-card ul{
+padding-left:25px;
+margin-top:20px;
+}
+
+.movie-card li{
+font-size:21px;
+margin-bottom:18px;
+}
+
+/* ===== IMAGE ===== */
+
+.image-box{
+margin-top:35px;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 15px 35px rgba(0,0,0,.5);
+}
+
+.image-box img{
+width:100%;
+transition:1s;
+}
+
+.image-box:hover img{
+transform:scale(1.08);
+}
+
+/* ===== CINEMATIC QUOTE ===== */
+
+.quote{
+margin-top:40px;
+padding:40px;
+background:#0f0f0f;
+border-left:8px solid #ff9800;
+border-radius:20px;
+font-size:28px;
+font-style:italic;
+line-height:1.8;
+color:#ffcc80;
+box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+/* ===== GRID ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:40px;
+}
+
+/* ===== FEATURE BOX ===== */
+
+.feature{
+background:#111;
+padding:35px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.08);
+transition:.5s;
+}
+
+.feature:hover{
+transform:translateY(-12px);
+background:#181818;
+}
+
+.feature h4{
+font-size:30px;
+margin-bottom:20px;
+color:#ffd54f;
+}
+
+.feature p{
+font-size:20px;
+line-height:1.9;
+}
+
+/* ===== TIMELINE ===== */
+
+.timeline{
+position:relative;
+margin-top:60px;
+padding-left:40px;
+}
+
+.timeline::before{
+content:"";
+position:absolute;
+left:8px;
+top:0;
+width:5px;
+height:100%;
+background:#ff9800;
+}
+
+.timeline-item{
+position:relative;
+margin-bottom:45px;
+}
+
+.timeline-item::before{
+content:"";
+position:absolute;
+left:-42px;
+top:8px;
+width:24px;
+height:24px;
+background:#ff9800;
+border-radius:50%;
+box-shadow:0 0 15px #ff9800;
+}
+
+.timeline-item h4{
+font-size:30px;
+margin-bottom:12px;
+color:#ffd54f;
+}
+
+.timeline-item p{
+font-size:21px;
+line-height:1.8;
+}
+
+/* ===== FINAL SECTION ===== */
+
+.final{
+padding:120px 8%;
+background:
+linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.95)),
+url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+text-align:center;
+}
+
+.final h2{
+font-size:70px;
+font-family:'Cinzel',serif;
+margin-bottom:30px;
+color:#ffcc80;
+}
+
+.final p{
+font-size:28px;
+max-width:1000px;
+margin:auto;
+line-height:2;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+padding:60px;
+text-align:center;
+background:#000;
+}
+
+footer h3{
+font-size:40px;
+color:#ff9800;
+margin-bottom:20px;
+font-family:'Cinzel',serif;
+}
+
+footer p{
+font-size:20px;
+color:#bbb;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:52px;
+}
+
+.hero h2{
+font-size:28px;
+}
+
+.hero p{
+font-size:19px;
+}
+
+.section-title{
+font-size:38px;
+}
+
+.movie-card h3{
+font-size:32px;
+}
+
+.movie-card p,
+.movie-card li{
+font-size:18px;
+}
+
+.final h2{
+font-size:42px;
+}
+
+.final p{
+font-size:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>SCRAMBLE FOR AFRICA</h1>
+
+<h2>⚔ The Race That Changed A Continent Forever</h2>
+
+<p>
+১৮৮১ থেকে ১৯১৪ — ইউরোপীয় শক্তিগুলোর আফ্রিকা দখলের নির্মম প্রতিযোগিতা,
+যেখানে মানচিত্রের ওপর কলমের খোঁচায় নির্ধারণ করা হয়েছিল একটি মহাদেশের ভাগ্য।
+</p>
+
+<a href="#story" class="btn">ENTER THE STORY</a>
+
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<nav>
+
+<ul>
+<li><a href="#story">স্ক্র্যাম্বল</a></li>
+<li><a href="#causes">কারণ</a></li>
+<li><a href="#technology">প্রযুক্তি</a></li>
+<li><a href="#berlin">বার্লিন সম্মেলন</a></li>
+<li><a href="#impact">প্রভাব</a></li>
+</ul>
+
+</nav>
+
+<!-- STORY -->
+
+<section id="story">
+
+<h2 class="section-title">🌍 WHAT WAS SCRAMBLE FOR AFRICA?</h2>
+
+<div class="movie-card">
+
+<h3>আফ্রিকা ভাগের উন্মাদনা</h3>
+
+<p>
+'Scramble' অর্থ হলো কাড়াকাড়ি বা হুড়োহুড়ি।
+১৯শ শতাব্দীর শেষভাগে ইউরোপীয় শক্তিগুলো আফ্রিকার ভূমি, সম্পদ ও মানুষ দখলের জন্য এক ভয়ংকর প্রতিযোগিতায় নামে।
+</p>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+<div class="quote">
+
+“১৮৭০ সালে আফ্রিকার মাত্র ১০% ইউরোপীয়দের নিয়ন্ত্রণে ছিল।
+১৯১৪ সালের মধ্যে ইথিওপিয়া ও লাইবেরিয়া বাদে পুরো আফ্রিকা দখল হয়ে যায়।”
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CAUSES -->
+
+<section id="causes">
+
+<h2 class="section-title">🔥 WHY DID EUROPE WANT AFRICA?</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h4>💰 অর্থনৈতিক লোভ</h4>
+
+<p>
+শিল্প বিপ্লবের পরে ইউরোপের কারখানাগুলোর জন্য রাবার, সোনা, হীরা, তুলা ও পাম তেলের মতো কাঁচামালের চাহিদা বেড়ে যায়।
+</p>
+
+</div>
+
+<div class="feature">
+
+<h4>🏭 বাজারের প্রয়োজন</h4>
+
+<p>
+ইউরোপীয় দেশগুলো তাদের তৈরি পণ্য বিক্রির জন্য নতুন বাজার খুঁজছিল। আফ্রিকার বিশাল জনসংখ্যা তাদের কাছে লাভজনক বাজারে পরিণত হয়।
+</p>
+
+</div>
+
+<div class="feature">
+
+<h4>⚔ জাতীয়তাবাদ</h4>
+
+<p>
+যে দেশের যত বেশি উপনিবেশ, সেই দেশ তত বেশি শক্তিশালী — এই ধারণা ইউরোপে ছড়িয়ে পড়ে।
+</p>
+
+</div>
+
+<div class="feature">
+
+<h4>🚢 কৌশলগত নিয়ন্ত্রণ</h4>
+
+<p>
+সুয়েজ খাল ও কেপ রুট নিয়ন্ত্রণ করা ছিল ব্রিটেন ও অন্যান্য শক্তির প্রধান লক্ষ্য।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TECHNOLOGY -->
+
+<section id="technology">
+
+<h2 class="section-title">🧬 TECHNOLOGY CHANGED EVERYTHING</h2>
+
+<div class="movie-card">
+
+<h3>কেন ইউরোপীয়রা আফ্রিকার ভেতরে ঢুকতে পারল?</h3>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h4>💊 কুইনাইন</h4>
+
+<p>
+ম্যালেরিয়া থেকে বাঁচতে সাহায্য করে। ফলে ইউরোপীয়রা জঙ্গলে টিকে থাকতে পারে।
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h4>🔫 ম্যাক্সিম গান</h4>
+
+<p>
+প্রথম স্বয়ংক্রিয় মেশিনগান। আফ্রিকানদের ঐতিহ্যবাহী অস্ত্র এর সামনে দুর্বল হয়ে পড়ে।
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h4>🚂 স্টিম ইঞ্জিন ও রেলপথ</h4>
+
+<p>
+নদীপথ ও রেলপথ ব্যবহার করে আফ্রিকার গভীরে দ্রুত প্রবেশ সম্ভব হয়।
+</p>
+
+</div>
+
+</div>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop">
+</div>
+
+</div>
+
+</section>
+
+<!-- BERLIN -->
+
+<section id="berlin">
+
+<h2 class="section-title">🏛 BERLIN CONFERENCE</h2>
+
+<div class="movie-card">
+
+<h3>বার্লিনে বসে আফ্রিকা ভাগ</h3>
+
+<p>
+১৮৮৪-৮৫ সালে জার্মানির চ্যান্সেলর অটো ফন বিসমার্ক ইউরোপীয় শক্তিগুলোকে নিয়ে বার্লিন সম্মেলনের আয়োজন করেন।
+</p>
+
+<ul>
+<li>আফ্রিকার সীমানা ভাগ করা হয়</li>
+<li>কঙ্গো নিয়ে বিরোধ মেটানো হয়</li>
+<li>Effective Occupation নীতি চালু হয়</li>
+<li>কোনো আফ্রিকান প্রতিনিধিকে ডাকা হয়নি</li>
+</ul>
+
+<div class="quote">
+
+“মানচিত্রে লাইন টেনে ভাগ করা হয়েছিল লক্ষ মানুষের ভবিষ্যৎ।”
+
+</div>
+
+</div>
+
+</section>
+
+<!-- IMPACT -->
+
+<section id="impact">
+
+<h2 class="section-title">💔 THE IMPACT ON AFRICA</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h4>🩸 শোষণ</h4>
+
+<p>
+আফ্রিকার সম্পদ ইউরোপে পাচার করা হয় এবং স্থানীয় জনগণকে শ্রমে বাধ্য করা হয়।
+</p>
+
+</div>
+
+<div class="feature">
+
+<h4>🗺 কৃত্রিম সীমান্ত</h4>
+
+<p>
+জাতিগত ও ভাষাগত বাস্তবতা উপেক্ষা করে সীমান্ত তৈরি করা হয়।
+</p>
+
+</div>
+
+<div class="feature">
+
+<h4>⚠ সংঘাত</h4>
+
+<p>
+পরবর্তীতে বহু গৃহযুদ্ধ ও জাতিগত সংঘর্ষের জন্ম হয়।
+</p>
+
+</div>
+
+<div class="feature">
+
+<h4>🏚 স্বাধীনতা হারানো</h4>
+
+<p>
+আফ্রিকার অধিকাংশ অঞ্চল ইউরোপীয় উপনিবেশে পরিণত হয়।
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>THE CONTINENT THAT SURVIVED</h2>
+
+<p>
+স্ক্র্যাম্বল ফর আফ্রিকা শুধুমাত্র একটি উপনিবেশিক প্রতিযোগিতা ছিল না —
+এটি ছিল মানুষের স্বাধীনতা, সংস্কৃতি ও সম্পদের ওপর সাম্রাজ্যবাদের নির্মম আক্রমণ।
+<br><br>
+তবুও আফ্রিকা টিকে আছে তার সংস্কৃতি, সংগ্রাম এবং স্বাধীনতার চেতনাকে ধরে রেখে।
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>AFRICA • HISTORY • EMPIRE</h3>
+
+<p>
+Hollywood Cinematic Interface • Movie Style Design • African Aesthetic • 3D Visual Feel
+</p>
+
+</footer>
+
+</body>
+</html>
